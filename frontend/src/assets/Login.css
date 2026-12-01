@@ -1,0 +1,51 @@
+.pagina-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
+  background-color: #d3b2f5;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  width: 600px;
+  height: 400px;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.input {
+  margin-bottom: 15px;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.botao {
+  margin-top: 10px; /* Empurra o botão um pouco para baixo */
+  padding: 10px;
+  font-size: 16px;
+  background-color: #6d28d9;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.botao_dois {
+  margin-top: 10px; /* Empurra o botão um pouco para baixo */
+  padding: 10px;
+  font-size: 16px;
+  background-color: white;
+  color: #6d28d9;
+  border: 1px solid #6d28d9;
+  border-radius: 4px;
+  cursor: pointer;
+}

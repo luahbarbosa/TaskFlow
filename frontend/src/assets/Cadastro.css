@@ -1,0 +1,127 @@
+/* Reset geral */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* Fundo da página */
+.pagina-cadastro {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.35), transparent 34%),
+        linear-gradient(135deg, #b78dea 0%, #d3b2f5 55%, #c99cf2 100%);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Card */
+.card-cadastro {
+    width: 100%;
+    max-width: 540px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 8px 25px rgba(75, 30, 120, 0.12);
+}
+
+/* Título */
+.cabecalho-cadastro {
+    text-align: center;
+    color: #6d28d9;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+/* Labels */
+.card-cadastro .form-label {
+    color: #4c1d95;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* Campos */
+.card-cadastro .form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd6fe;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card-cadastro .form-control:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.15);
+}
+
+/* Botão */
+.btn-roxo {
+    background-color: #7c3aed;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* Botão */
+.btn-preto {
+    background-color:white;
+    color: #7c3aed;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+    border: 2px solid #7c3aed;
+}
+
+.btn-roxo:hover {
+    background-color: #6d28d9;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-preto:hover {
+    background-color: white;
+    color: #7c3aed;
+    border: 3px solid #7c3aed;
+    transform: translateY(-1px);
+}
+
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .pagina-cadastro {
+        padding: 20px 15px;
+    }
+
+    .card-cadastro {
+        padding: 25px 20px;
+    }
+
+    .cabecalho-cadastro {
+        font-size: 26px;
+    }
+}
