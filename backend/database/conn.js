@@ -9,11 +9,11 @@ async function main( ) { //criamos uma função assíncrona porque a conexão co
 
         await mongoose.connect('mongodb+srv://dboragomes20_db_user:4f2KvGdUlfbiPdO2@cluster0.takcze2.mongodb.net/');
 
-        console.log("conectado!");
+        console.log("MongoDB conectado com sucesso!");
 
     } catch (error) {
-        console.log(error);
-    }   
+        console.log("Erro ao conectar MongoDB:", error.message);
+    }
 }
 
 module.exports = main; //exportação da função permite que outros arquivos, como o app.js, utilizem nossa função de conexão.
