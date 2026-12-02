@@ -119,5 +119,127 @@ const tarefaController = {
                 msg: "Erro ao excluir tarefa!"
             });
         }
+    },
+
+    addSubtarefa: async (req, res) => {
+        try {
+            const id = req.params.id;
+
+            const tarefa = await Tarefa.findOne({
+                _id: id,
+                usuarioId: 1
+            });
+
+            if (!tarefa) {
+                return res.status(404).json({
+                    msg: "Tarefa não encontrada!"
+                })
+            }
+
+            tarefa.subtarefas.push({
+                titulo: req.body.titulo,
+                concluida: false
+            });
+
+            await tarefa.save();
+
+            res.status(201).json({
+                tarefa,
+                msg: "Subtarefa adicionada com sucesso!"
+            });
+            
+        } catch (error) {
+            console.log(error);
+
+            res.status(500).json({
+                msg: "Erro ao adicionar subtarefa!"
+            });
+        }
+    },
+
+    updateSubtarefa: async (req, res) => {
+        try {
+            const id = req.params.id;
+            const subtarefaId = req.params.subtarefaId;
+
+            const tarefa = await Tarefa.findOne({
+                _id: id,
+                usuarioId: 1
+            });
+
+            if (!tarefa) {
+                return res.status(404).json({
+                    msg: "Tarefa não encontrada!"
+                });
+            }
+
+            const subtarefa = tarefa.subtarefas.id(subtarefaId); //busca um subdocumnto
+
+            if (!subtarefa) {
+                return res.status(404).json({
+                    msg: "Subtarefa não encontrada!"
+                });
+            }
+
+            subtarefa.concluida = req.body.concluida; // ver se foi marcada ou desmarcada
+
+            await tarefa.save();
+
+            res.status(200).json({
+                tarefa,
+                msg: "Subtarefa atualizada com sucesso!"
+            })
+
+        } catch (error) {
+            console.log(error);
+
+            res.status(500).json({
+                msg: "Erro ao atualizar subtarefa!"
+            });
+        }
+    },
+
+    deleteSubtarefa: async (req, res) => {
+        try {
+            const id = req.params.id;
+            const subtarefaId = req.params.subtarefaId;
+
+            const tarefa = await Tarefa.findOne({
+                _id: id,
+                usuarioId: 1
+            });
+
+            if (!tarefa) {
+                return res.status(404).json({
+                    msg: "Tarefa não encontrada!"
+                });
+            }
+
+            const subtarefa = tarefa.subtarefas.id(subtarefaId);
+
+            if (!subtarefa) {
+                return res.status(404).json({
+                    msg: "Subtarefa não encontrada!"
+                });
+            }
+
+            tarefa.subtarefas.pull(subtarefaId); //remove uma subtarefa
+
+            await tarefa.save();
+
+            res.status(200).json({
+                tarefa,
+                msg: "Subtarefa deletada com sucesso!"
+            });
+
+        } catch (error) {
+            console.log(error);
+
+            res.status(500).json({
+                msg: "Erro ao deletar subtarefa!"
+            });
+        }         
     }
-};  
+};
+
+module.exports = tarefaController;
