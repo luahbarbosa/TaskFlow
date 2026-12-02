@@ -1,6 +1,6 @@
 import "./Cadastro.css";
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 function Cadastro() {
     const [nome, setNome] = useState('');
@@ -186,7 +186,7 @@ function Cadastro() {
                     </button>
 
                     <div  style={{ marginTop: "7px",  display: 'flex', gap: '10px', justifyContent: 'center', alignItems: 'center' }}> 
-                        <p>Já tem uma conta? <a href="/login">Faça login aqui</a></p>
+                        <p>Já tem uma conta? <Link to="/login">Faça login aqui</Link></p>
                     </div>
 
                 </form>

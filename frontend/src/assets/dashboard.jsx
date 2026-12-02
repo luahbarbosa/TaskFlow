@@ -12,7 +12,7 @@ function Dashboard() {
     useEffect(() => {
         async function buscarUsuario() {
             if (!localStorage.getItem("token")) {
-                navigate("/login");
+                navigate("/cadastro");
                 return;
             }
 
@@ -37,7 +37,7 @@ function Dashboard() {
 
     function sair() {
         localStorage.removeItem("token");
-        navigate("/login");
+        navigate("/");
     }
 
     if (carregando) {
@@ -73,7 +73,7 @@ function Dashboard() {
                 </button>
                 <button
                     className="btn-branco w-100"
-                    onClick={() => navigate(-1)}
+                    onClick={() => navigate("/")}
                     style={{ marginTop: "10px" }}
                 >
                     Voltar
