@@ -8,7 +8,7 @@ const tarefaController = {
                 descricao: req.body.descricao,
                 prioridade: req.body.prioridade,
                 dataLimite: req.body.dataLimite,
-                usuarioId: 1 //falta integrar com o de luana
+                usuarioId: req.usuarioId
             };
 
             const response = await Tarefa.create(tarefa); //salvando no banco
@@ -29,7 +29,7 @@ const tarefaController = {
 
     getAll: async (req, res) => {
         try {
-            const tarefas = await Tarefa.find({ usuarioId: 1 });
+            const tarefas = await Tarefa.find({ usuarioId: req.usuarioId });
 
             res.status(200).json({
                 tarefas,
@@ -51,7 +51,7 @@ const tarefaController = {
 
             const tarefa = await Tarefa.findOne({
                 _id: id,
-                usuarioId: 1
+                usuarioId: req.usuarioId
             });
 
             if (!tarefa) {
@@ -69,7 +69,7 @@ const tarefaController = {
             };
 
             await Tarefa.updateOne(
-                { _id: id, usuarioId: 1 },
+                { _id: id, usuarioId: req.usuarioId },
                 dadosAtualizados,
                 { runValidators: true } //aplica as validações do Schema durante a atualização
             )
@@ -94,7 +94,7 @@ const tarefaController = {
 
             const tarefa = await Tarefa.findOne({
                 _id: id,
-                usuarioId: 1
+                usuarioId: req.usuarioId
             });
 
             if (!tarefa) {
@@ -105,7 +105,7 @@ const tarefaController = {
 
             await Tarefa.deleteOne({ 
                 _id: id, 
-                usuarioId: 1 
+                usuarioId: req.usuarioId 
             });
             
             res.status(200).json({
@@ -127,7 +127,7 @@ const tarefaController = {
 
             const tarefa = await Tarefa.findOne({
                 _id: id,
-                usuarioId: 1
+                usuarioId: req.usuarioId
             });
 
             if (!tarefa) {
@@ -164,7 +164,7 @@ const tarefaController = {
 
             const tarefa = await Tarefa.findOne({
                 _id: id,
-                usuarioId: 1
+                usuarioId: req.usuarioId
             });
 
             if (!tarefa) {
@@ -206,7 +206,7 @@ const tarefaController = {
 
             const tarefa = await Tarefa.findOne({
                 _id: id,
-                usuarioId: 1
+                usuarioId: req.usuarioId
             });
 
             if (!tarefa) {
