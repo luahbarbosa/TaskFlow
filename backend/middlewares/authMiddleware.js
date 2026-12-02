@@ -1,39 +1,37 @@
 
-import jwt from "jsonwebtoken";
+const jwt = require("jsonwebtoken");
 
 function autenticar(req, res, next) {
     try {
-        // Receber o token enviado no cabeçalho
         const authHeader = req.headers.authorization;
 
-        // Verificar se o token foi enviado
         if (!authHeader) {
             return res.status(401).json({
                 mensagem: "Token não informado."
             });
         }
 
-        // Separar o Bearer do token
-        const [tipo, token] = authHeader.split(" ");
-
-        if (tipo !== "Bearer" || !token) {
+        const correspondencia = authHeader.match(/^Bearer\s+(\S+)$/i);
+        if (!correspondencia) {
             return res.status(401).json({
                 mensagem: "Formato do token inválido."
             });
         }
 
-        // Validar o token
-        const decoded = jwt.verify(
-            token,
-            process.env.JWT_SECRET
-        );
+        if (!process.env.JWT_SECRET) {
+            return res.status(500).json({
+                mensagem: "A autenticação não está configurada no servidor."
+            });
+        }
 
-        // Colocar o ID do usuário na requisição
+        const decoded = jwt.verify(correspondencia[1], process.env.JWT_SECRET);
+        if (!decoded.id) {
+            return res.status(401).json({
+                mensagem: "Token inválido ou expirado."
+            });
+        }
         req.usuarioId = decoded.id;
-
-        // Permitir que a requisição continue
         next();
-
     } catch (error) {
         return res.status(401).json({
             mensagem: "Token inválido ou expirado."
@@ -41,4 +39,4 @@ function autenticar(req, res, next) {
     }
 }
 
-export default autenticar;
+module.exports = autenticar;

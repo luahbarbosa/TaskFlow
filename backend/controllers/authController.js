@@ -85,4 +85,33 @@ async function login(req, res) {
     }
 }
 
-module.exports = { login };
+async function obterPerfil(req, res) {
+    try {
+        const usuario = await Usuario.findByPk(req.usuarioId);
+        if (!usuario) {
+            return res.status(404).json({
+                mensagem: "Usuário não encontrado."
+            });
+        }
+
+        return res.status(200).json({
+            id: usuario.id,
+            nome: usuario.nome,
+            idade: usuario.idade,
+            email: usuario.email
+        });
+    } catch (error) {
+        console.error("Erro ao buscar perfil:", error.message);
+        if (error.name === "SequelizeConnectionError" || error.name === "SequelizeHostNotFoundError") {
+            return res.status(503).json({
+                mensagem: "Não foi possível conectar ao PostgreSQL."
+            });
+        }
+
+        return res.status(500).json({
+            mensagem: "Erro ao buscar os dados do usuário."
+        });
+    }
+}
+
+module.exports = { login, obterPerfil };

@@ -1,0 +1,152 @@
+/* Reset geral */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* Fundo da página */
+.pagina-dashboard {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.35), transparent 34%),
+        linear-gradient(135deg, #b78dea 0%, #d3b2f5 55%, #c99cf2 100%);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Card */
+.card-dashboard {
+    width: 100%;
+    max-width: 540px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(75, 30, 120, 0.12);
+}
+
+/* Título */
+.titulo-dashboard {
+    text-align: center;
+    color: #6d28d9;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+/* Perfil */
+.perfil {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background-color: #7c3aed;
+    color: white;
+    font-size: 36px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.perfil-nome {
+    color: #4c1d95;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.perfil-email {
+    color: #7c3aed;
+    font-size: 15px;
+}
+
+/* Informações */
+.info {
+    border: 1px solid #ddd6fe;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 25px;
+}
+
+.info p {
+    color: #4c1d95;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.info p:last-child {
+    margin-bottom: 0;
+}
+
+.info strong {
+    font-weight: 600;
+}
+
+/* Botão sair */
+.btn-roxo {
+    width: 100%;
+    background-color: #7c3aed;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+.btn-branco {
+    width: 100%;
+    background-color: white;
+    border: 1px solid #7c3aed;
+    color: #7c3aed;
+    padding: 13px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-roxo:hover {
+    background-color: #6d28d9;
+    transform: translateY(-1px);
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .pagina-dashboard {
+        padding: 20px 15px;
+    }
+
+    .card-dashboard {
+        padding: 25px 20px;
+    }
+
+    .titulo-dashboard {
+        font-size: 26px;
+    }
+}
