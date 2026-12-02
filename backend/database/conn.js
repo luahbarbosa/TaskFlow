@@ -1,16 +1,16 @@
-const mongoose = require("mongoose")
+const mongoose = require("mongoose");
 
-async function main( ) {
+async function main() {
     try {
         mongoose.set("strictQuery", true);
 
-        await mongoose.connect('mongodb+srv://dboragomes20_db_user:WbhtL7qFQlZmAAbf@cluster0.takcze2.mongodb.net/');
+        await mongoose.connect(process.env.MONGO_URI);
 
-        console.log("conectado!");
+        console.log("MongoDB conectado com sucesso!");
 
     } catch (error) {
-        console.log(error);
-    }   
+        console.log("Erro ao conectar MongoDB:", error.message);
+    }
 }
 
 module.exports = main;

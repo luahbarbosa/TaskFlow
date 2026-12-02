@@ -1,4 +1,6 @@
 import "./Cadastro.css";
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 function Cadastro() {
     const [nome, setNome] = useState('');
@@ -7,6 +9,8 @@ function Cadastro() {
     const [senha, setSenha] = useState('');
     const [confirmarSenha, setConfirmarSenha] = useState('');
     const [erro, setErro] = useState('');
+    const [loading, setLoading] = useState(false);
+    const navigate = useNavigate();
 
      const handleCadastro = async (e) => {
         e.preventDefault();
@@ -57,6 +61,7 @@ function Cadastro() {
             setEmail("");
             setSenha("");
             setConfirmarSenha("");
+            navigate('/login');
 
         } catch (error) {
             console.error("Erro:", error);
@@ -172,11 +177,11 @@ function Cadastro() {
                         />
                     </div>
 
-                    <button type="submit" className="btn btn-roxo w-100">
-                        Cadastrar
+                    <button type="submit" className="btn btn-roxo w-100" disabled={loading}>
+                        {loading ? "Cadastrando..." : "Cadastrar" }
                     </button>
 
-                    <button type="submit" className="btn btn-preto w-100" style={{ marginTop: "7px" }}>
+                    <button type="button" onClick={handleCancelar} className="btn btn-preto w-100" style={{ marginTop: "7px" }}>
                         Cancelar
                     </button>
 

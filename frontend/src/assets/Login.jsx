@@ -1,23 +1,52 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router';
 import './Login.css'; // Importa o arquivo CSS
 
 function Login() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [erro, setErro] = useState('');
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    alert(`Tentando entrar com: ${email}`);
+  const handleCancelar = () => {
+    setEmail('');
+    setSenha('');
+    setErro('');
   };
 
-  if (!email || !senha) {
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!email || !senha) {
       setErro('Preencha todos os campos!');
       return;
     }
 
     setErro('');
-    alert(`Tentando entrar com: ${email}`);
+
+    try {
+      const resposta = await fetch("http://localhost:3000/api/auth/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            email,
+            senha
+        })
+      });
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        setErro(dados.mensagem || 'Não foi possível fazer login.');
+        return;
+      }
+
+      localStorage.setItem('token', dados.token);
+      navigate('/dashboard');
+    } catch (error) {
+      console.error('Erro no login:', error);
+      setErro('Não foi possível conectar ao servidor.');
+    }
   };
 
   return (
@@ -47,7 +76,7 @@ function Login() {
         <button type="submit" className="botao">
           Acessar
         </button>
-        <button type="submit" className="botao_dois">
+        <button type="button" className="botao_dois" onClick={handleCancelar}>
           Cancelar
         </button>
 
@@ -57,5 +86,6 @@ function Login() {
       </form>
     </div>
   );
+}
 
 export default Login;

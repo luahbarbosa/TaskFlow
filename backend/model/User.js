@@ -4,11 +4,23 @@ const{Schema} = mongoose;
 const SchemaUser = new Schema({
     name: {
         type: String,
-        require: true
+        required: true
     },
     idade: {
         type: Number,
-        require: true
+        required: true
+    },
+    email: {
+        type: String,
+        required: true,
+        unique: true,
+        lowercase: true,
+        trim: true
+    },
+    senha: {
+        type: String,
+        required: true,
+        select: false
     }
 },
 {timestamps: true});
