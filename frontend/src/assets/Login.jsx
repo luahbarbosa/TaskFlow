@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import './Login.css'; // Importa o arquivo CSS
 
 function Login() {
@@ -42,7 +42,7 @@ function Login() {
       }
 
       localStorage.setItem('token', dados.token);
-      navigate('/dashboard');
+      navigate('/');
     } catch (error) {
       console.error('Erro no login:', error);
       setErro('Não foi possível conectar ao servidor.');
@@ -74,14 +74,14 @@ function Login() {
         />
 
         <button type="submit" className="botao">
-          Acessar
+            Acessar
         </button>
         <button type="button" className="botao_dois" onClick={handleCancelar}>
           Cancelar
         </button>
 
         <div  style={{ marginTop: "12px",  display: 'flex', gap: '10px', justifyContent: 'center', alignItems: 'center' }}> 
-            <p>Não tem uma conta? <a href="/cadastro">Cadastre-se aqui</a></p>
+            <p>Não tem uma conta? <Link to="/cadastro">Cadastre-se aqui</Link></p>
         </div>
       </form>
     </div>
