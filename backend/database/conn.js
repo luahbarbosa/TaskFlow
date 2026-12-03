@@ -13,6 +13,7 @@ async function main( ) { //criamos uma função assíncrona porque a conexão co
 
     } catch (error) {
         console.log("Erro ao conectar MongoDB:", error.message);
+        throw error;
     }
 }
 
