@@ -7,17 +7,6 @@ export default function Home() {
     () => Boolean(localStorage.getItem('token'))
   );
   const [tarefas, setTarefas] = useState([
-    {
-      _id: '1',
-      titulo: 'Entregar projeto integrado',
-      prioridade: 'alta',
-      dataLimite: '2026-12-09',
-      concluida: false,
-      subtarefas: [
-        { id: 's1', titulo: 'Conectar MongoDB', feita: true },
-        { id: 's2', titulo: 'Testar Login SQL', feita: false }
-      ]
-    }
   ]);
   const [filtroPrioridade, setFiltroPrioridade] = useState('todas');
   const [ordenarPorPrioridade, setOrdenarPorPrioridade] = useState(false);
