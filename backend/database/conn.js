@@ -1,6 +1,9 @@
-const mongoose = require("mongoose");
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]); //tive q adicionar essas duas linhas pois não estava funcioanndo a comunicação entre o Node.js e o servidor DNS da minha rede
 
-async function main() {
+const mongoose = require("mongoose")
+
+async function main( ) { //criamos uma função assíncrona porque a conexão com o banco não acontece instantaneamente.
     try {
         mongoose.set("strictQuery", true);
 
@@ -13,4 +16,4 @@ async function main() {
     }
 }
 
-module.exports = main;
+module.exports = main; //exportação da função permite que outros arquivos, como o app.js, utilizem nossa função de conexão.
