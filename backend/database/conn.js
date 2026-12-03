@@ -7,7 +7,7 @@ async function main( ) { //criamos uma função assíncrona porque a conexão co
     try {
         mongoose.set("strictQuery", true);
 
-        await mongoose.connect('mongodb+srv://dboragomes20_db_user:4f2KvGdUlfbiPdO2@cluster0.takcze2.mongodb.net/');
+        await mongoose.connect(process.env.MONGO_URI);
 
         console.log("MongoDB conectado com sucesso!");
 
