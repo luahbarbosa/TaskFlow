@@ -22,25 +22,28 @@ app.use("/api/auth", authRoutes);
 
 const port = Number(process.env.PORT || 3000);
 
-// Conectar aos bancos e iniciar servidor
+// Iniciar a API antes das conexões para que falhas nos bancos não recusem
+// todas as requisições HTTP.
 async function iniciarServidor() {
-    try {
-        // Conectar ao MongoDB
-        await conn();
+    app.listen(port, () => {
+        console.log(`Servidor ativo em http://localhost:${port}`);
+    });
+
+    const [mongo, postgres] = await Promise.allSettled([
+        conn(),
+        sequelize.authenticate()
+    ]);
+
+    if (mongo.status === "fulfilled") {
         console.log("MongoDB conectado com sucesso!");
+    } else {
+        console.error("Erro ao conectar MongoDB:", mongo.reason.message);
+    }
 
-        // Conectar ao PostgreSQL
-        await sequelize.authenticate();
+    if (postgres.status === "fulfilled") {
         console.log("PostgreSQL conectado com sucesso!");
-
-        // Iniciar servidor somente após as conexões
-        app.listen(port, () => {
-            console.log(`Servidor ativo em http://localhost:${port}`);
-        });
-
-    } catch (error) {
-        console.error("Erro ao iniciar servidor:", error.message);
-        process.exit(1);
+    } else {
+        console.error("Erro ao conectar PostgreSQL:", postgres.reason.message);
     }
 }
 
