@@ -1,8 +1,17 @@
 const router = require("express").Router();
+const mongoose = require("mongoose");
 const autenticar = require("../middlewares/authMiddleware.js");
 const tarefaController = require("../controllers/TarefaController.js");
 
-router.use("/tarefas", autenticar);
+router.use("/tarefas", autenticar, (req, res, next) => {
+    if (mongoose.connection.readyState !== 1) {
+        return res.status(503).json({
+            msg: "Banco de dados de tarefas indisponível. Verifique a conexão com o MongoDB."
+        });
+    }
+
+    next();
+});
 
 router.post("/tarefas", tarefaController.create);
 router.get("/tarefas", tarefaController.getAll);

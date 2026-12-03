@@ -1,20 +1,12 @@
-const dns = require("node:dns");
-dns.setServers(["8.8.8.8", "8.8.4.4"]); //tive q adicionar essas duas linhas pois não estava funcioanndo a comunicação entre o Node.js e o servidor DNS da minha rede
+const mongoose = require("mongoose");
 
-const mongoose = require("mongoose")
+mongoose.set("strictQuery", true);
+mongoose.set("bufferCommands", false);
 
-async function main( ) { //criamos uma função assíncrona porque a conexão com o banco não acontece instantaneamente.
-    try {
-        mongoose.set("strictQuery", true);
-
-        await mongoose.connect(process.env.MONGO_URI);
-
-        console.log("MongoDB conectado com sucesso!");
-
-    } catch (error) {
-        console.log("Erro ao conectar MongoDB:", error.message);
-        throw error;
-    }
+async function main() {
+    await mongoose.connect(process.env.MONGO_URI, {
+        serverSelectionTimeoutMS: 10000
+    });
 }
 
-module.exports = main; //exportação da função permite que outros arquivos, como o app.js, utilizem nossa função de conexão.
+module.exports = main;

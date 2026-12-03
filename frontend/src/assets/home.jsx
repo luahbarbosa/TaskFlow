@@ -1,6 +1,29 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import api from '../../services/api.js';
 import './home.css'; // Com H maiúsculo
+
+const prioridadeParaApi = {
+  baixa: 'Baixa',
+  media: 'Média',
+  alta: 'Alta'
+};
+
+const mapearTarefa = (tarefa) => ({
+  ...tarefa,
+  prioridade: tarefa.prioridade?.toLowerCase() === 'média'
+    ? 'media'
+    : tarefa.prioridade?.toLowerCase(),
+  concluida: tarefa.status === 'Concluída',
+  subtarefas: (tarefa.subtarefas || []).map(sub => ({
+    ...sub,
+    id: sub._id,
+    feita: sub.concluida
+  }))
+});
+
+const mensagemErro = (error) =>
+  error.response?.data?.msg || 'Não foi possível concluir a operação.';
 
 export default function Home() {
   const [usuarioAutenticado, setUsuarioAutenticado] = useState(
@@ -19,75 +42,137 @@ export default function Home() {
   const [novoTituloEdit, setNovoTituloEdit] = useState('');
   const [novaSubtarefa, setNovaSubtarefa] = useState({});
 
+  useEffect(() => {
+    if (!usuarioAutenticado) return;
+
+    const carregarTarefas = async () => {
+      try {
+        const { data } = await api.get('/api/tarefas');
+        setTarefas(data.tarefas.map(mapearTarefa));
+      } catch (error) {
+        alert(mensagemErro(error));
+      }
+    };
+
+    carregarTarefas();
+  }, [usuarioAutenticado]);
+
   const sair = () => {
     localStorage.removeItem('token');
     setUsuarioAutenticado(false);
+    setTarefas([]);
   };
 
-  const adicionarTarefa = (e) => {
+  const adicionarTarefa = async (e) => {
     e.preventDefault();
     if (!titulo.trim()) return;
 
-    const nova = {
-      _id: Date.now().toString(),
-      titulo,
-      prioridade,
-      dataLimite,
-      concluida: false,
-      subtarefas: []
-    };
-
-    setTarefas([...tarefas, nova]);
-    setTitulo('');
-    setPrioridade('media');
-    setDataLimite('');
+    try {
+      const { data } = await api.post('/api/tarefas', {
+        titulo,
+        prioridade: prioridadeParaApi[prioridade],
+        dataLimite
+      });
+      setTarefas([...tarefas, mapearTarefa(data.response)]);
+      setTitulo('');
+      setPrioridade('media');
+      setDataLimite('');
+    } catch (error) {
+      alert(mensagemErro(error));
+    }
   };
 
-  const excluirTarefa = (id) => {
-    setTarefas(tarefas.filter(t => t._id !== id));
+  const excluirTarefa = async (id) => {
+    try {
+      await api.delete(`/api/tarefas/${id}`);
+      setTarefas(tarefas.filter(t => t._id !== id));
+    } catch (error) {
+      alert(mensagemErro(error));
+    }
   };
 
-  const alternarConclusao = (id) => {
-    setTarefas(tarefas.map(t => 
-      t._id === id ? { ...t, concluida: !t.concluida } : t
-    ));
+  const alternarConclusao = async (id) => {
+    const tarefa = tarefas.find(t => t._id === id);
+    if (!tarefa) return;
+
+    const status = tarefa.concluida ? 'Pendente' : 'Concluída';
+    try {
+      await api.put(`/api/tarefas/${id}`, {
+        titulo: tarefa.titulo,
+        descricao: tarefa.descricao,
+        prioridade: prioridadeParaApi[tarefa.prioridade],
+        status,
+        dataLimite: tarefa.dataLimite
+      });
+      setTarefas(tarefas.map(t => t._id === id
+        ? { ...t, status, concluida: status === 'Concluída' }
+        : t
+      ));
+    } catch (error) {
+      alert(mensagemErro(error));
+    }
   };
 
-  const salvarEdicao = (id) => {
+  const salvarEdicao = async (id) => {
     if (!novoTituloEdit.trim()) return;
-    setTarefas(tarefas.map(t => 
-      t._id === id ? { ...t, titulo: novoTituloEdit } : t
-    ));
-    setEditandoId(null);
+    const tarefa = tarefas.find(t => t._id === id);
+    if (!tarefa) return;
+
+    try {
+      await api.put(`/api/tarefas/${id}`, {
+        titulo: novoTituloEdit,
+        descricao: tarefa.descricao,
+        prioridade: prioridadeParaApi[tarefa.prioridade],
+        status: tarefa.status || (tarefa.concluida ? 'Concluída' : 'Pendente'),
+        dataLimite: tarefa.dataLimite
+      });
+      setTarefas(tarefas.map(t => t._id === id
+        ? { ...t, titulo: novoTituloEdit }
+        : t
+      ));
+      setEditandoId(null);
+    } catch (error) {
+      alert(mensagemErro(error));
+    }
   };
 
-  const adicionarSubtarefa = (tarefaId) => {
+  const adicionarSubtarefa = async (tarefaId) => {
     const texto = novaSubtarefa[tarefaId];
     if (!texto || !texto.trim()) return;
 
-    const sub = { id: Date.now().toString(), titulo: texto, feita: false };
-
-    setTarefas(tarefas.map(t => 
-      t._id === tarefaId ? { ...t, subtarefas: [...t.subtarefas, sub] } : t
-    ));
-    setNovaSubtarefa({ ...novaSubtarefa, [tarefaId]: '' });
+    try {
+      const { data } = await api.post(`/api/tarefas/${tarefaId}/subtarefas`, {
+        titulo: texto
+      });
+      setTarefas(tarefas.map(t => t._id === tarefaId ? mapearTarefa(data.tarefa) : t));
+      setNovaSubtarefa({ ...novaSubtarefa, [tarefaId]: '' });
+    } catch (error) {
+      alert(mensagemErro(error));
+    }
   };
 
-  const alternarSubtarefa = (tarefaId, subId) => {
-    setTarefas(tarefas.map(t => {
-      if (t._id !== tarefaId) return t;
-      const subsAtualizadas = t.subtarefas.map(s => 
-        s.id === subId ? { ...s, feita: !s.feita } : s
-      );
-      return { ...t, subtarefas: subsAtualizadas };
-    }));
+  const alternarSubtarefa = async (tarefaId, subId) => {
+    const tarefa = tarefas.find(t => t._id === tarefaId);
+    const subtarefa = tarefa?.subtarefas.find(sub => sub.id === subId);
+    if (!subtarefa) return;
+
+    try {
+      const { data } = await api.put(`/api/tarefas/${tarefaId}/subtarefas/${subId}`, {
+        concluida: !subtarefa.feita
+      });
+      setTarefas(tarefas.map(t => t._id === tarefaId ? mapearTarefa(data.tarefa) : t));
+    } catch (error) {
+      alert(mensagemErro(error));
+    }
   };
 
-  const removerSubtarefa = (tarefaId, subId) => {
-    setTarefas(tarefas.map(t => {
-      if (t._id !== tarefaId) return t;
-      return { ...t, subtarefas: t.subtarefas.filter(s => s.id !== subId) };
-    }));
+  const removerSubtarefa = async (tarefaId, subId) => {
+    try {
+      const { data } = await api.delete(`/api/tarefas/${tarefaId}/subtarefas/${subId}`);
+      setTarefas(tarefas.map(t => t._id === tarefaId ? mapearTarefa(data.tarefa) : t));
+    } catch (error) {
+      alert(mensagemErro(error));
+    }
   };
 
   const pesoPrioridade = { alta: 3, media: 2, baixa: 1 };
