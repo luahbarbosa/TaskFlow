@@ -2,7 +2,7 @@ const router = require("express").Router();
 const autenticar = require("../middlewares/authMiddleware.js");
 const tarefaController = require("../controllers/TarefaController.js");
 
-router.use(autenticar);
+router.use("/tarefas", autenticar);
 
 router.post("/tarefas", tarefaController.create);
 router.get("/tarefas", tarefaController.getAll);
