@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import api from '../../services/api.js';
-import './home.css'; // Com H maiúsculo
+import './home.css'; 
 
 const prioridadeParaApi = {
   baixa: 'Baixa',
@@ -23,9 +23,12 @@ const mapearTarefa = (tarefa) => ({
 });
 
 const mensagemErro = (error) =>
-  error.response?.data?.msg || 'Não foi possível concluir a operação.';
+  error.response?.data?.msg ||
+  error.response?.data?.mensagem ||
+  'Não foi possível concluir a operação.';
 
 export default function Home() {
+  const navigate = useNavigate();
   const [usuarioAutenticado, setUsuarioAutenticado] = useState(
     () => Boolean(localStorage.getItem('token'))
   );
@@ -42,6 +45,19 @@ export default function Home() {
   const [novoTituloEdit, setNovoTituloEdit] = useState('');
   const [novaSubtarefa, setNovaSubtarefa] = useState({});
 
+  const tratarErro = (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem('token');
+      setUsuarioAutenticado(false);
+      setTarefas([]);
+      alert('Sua sessão expirou ou não é válida. Faça login novamente.');
+      navigate('/login', { replace: true });
+      return;
+    }
+
+    alert(mensagemErro(error));
+  };
+
   useEffect(() => {
     if (!usuarioAutenticado) return;
 
@@ -50,7 +66,7 @@ export default function Home() {
         const { data } = await api.get('/api/tarefas');
         setTarefas(data.tarefas.map(mapearTarefa));
       } catch (error) {
-        alert(mensagemErro(error));
+        tratarErro(error);
       }
     };
 
@@ -78,7 +94,7 @@ export default function Home() {
       setPrioridade('media');
       setDataLimite('');
     } catch (error) {
-      alert(mensagemErro(error));
+      tratarErro(error);
     }
   };
 
@@ -87,7 +103,7 @@ export default function Home() {
       await api.delete(`/api/tarefas/${id}`);
       setTarefas(tarefas.filter(t => t._id !== id));
     } catch (error) {
-      alert(mensagemErro(error));
+      tratarErro(error);
     }
   };
 
@@ -109,7 +125,7 @@ export default function Home() {
         : t
       ));
     } catch (error) {
-      alert(mensagemErro(error));
+      tratarErro(error);
     }
   };
 
@@ -132,7 +148,7 @@ export default function Home() {
       ));
       setEditandoId(null);
     } catch (error) {
-      alert(mensagemErro(error));
+      tratarErro(error);
     }
   };
 
@@ -147,7 +163,7 @@ export default function Home() {
       setTarefas(tarefas.map(t => t._id === tarefaId ? mapearTarefa(data.tarefa) : t));
       setNovaSubtarefa({ ...novaSubtarefa, [tarefaId]: '' });
     } catch (error) {
-      alert(mensagemErro(error));
+      tratarErro(error);
     }
   };
 
@@ -162,7 +178,7 @@ export default function Home() {
       });
       setTarefas(tarefas.map(t => t._id === tarefaId ? mapearTarefa(data.tarefa) : t));
     } catch (error) {
-      alert(mensagemErro(error));
+      tratarErro(error);
     }
   };
 
@@ -171,7 +187,7 @@ export default function Home() {
       const { data } = await api.delete(`/api/tarefas/${tarefaId}/subtarefas/${subId}`);
       setTarefas(tarefas.map(t => t._id === tarefaId ? mapearTarefa(data.tarefa) : t));
     } catch (error) {
-      alert(mensagemErro(error));
+      tratarErro(error);
     }
   };
 
@@ -187,7 +203,7 @@ export default function Home() {
   return (
     <div className="home-container">
       <nav className="home-navigation" aria-label="Navegação da conta">
-        <Link className="home-nav-link" to="/dashboard">Dashboard</Link>
+        <Link className="home-nav-link" to="/perfil">Perfil</Link>
         {usuarioAutenticado ? (
           <button type="button" className="home-nav-button" onClick={sair}>
             Sair
