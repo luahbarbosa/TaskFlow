@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import api from "../../services/api";
-import "./Dashboard.css";
+import "./perfil.css";
 
-function Dashboard() {
+function Perfil() {
     const navigate = useNavigate();
     const [usuario, setUsuario] = useState(null);
     const [carregando, setCarregando] = useState(true);
@@ -83,4 +83,4 @@ function Dashboard() {
     );
 }
 
-export default Dashboard;
+export default Perfil;
